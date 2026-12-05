@@ -180,6 +180,7 @@ fun PlayerScreen(
                     )
                 }
             },
+            update = { it.useController = !ended && !failed },
             onRelease = { it.player = null },
         )
 

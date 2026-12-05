@@ -39,6 +39,20 @@ class NaturalOrderTest {
     }
 }
 
+class ShowNameTest {
+    @Test
+    fun underscoresBecomeSpacesButIdKeepsFolderName() {
+        val t = mapOf(
+            "r" to listOf(dir("r/Tom_and_Jerry")),
+            "r/Tom_and_Jerry" to listOf(file("r/Tom_and_Jerry/a.mp4")),
+        )
+        val show = LibraryBuilder.build(FakeSource(t), "r").single()
+        assertEquals("Tom and Jerry", show.name)
+        assertEquals("Tom_and_Jerry", show.id)
+        assertEquals("Tom_and_Jerry/a.mp4", show.episodes.single().id)
+    }
+}
+
 class FileNamingTest {
     @Test
     fun cleansArchiveStyleNames() {

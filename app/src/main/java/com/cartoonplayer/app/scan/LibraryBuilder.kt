@@ -83,6 +83,12 @@ object FileNaming {
     fun isImage(e: DirEntry) = !e.isDir && ext(e.name) in IMAGE_EXT
     fun isHidden(name: String) = name.startsWith(".")
 
+    /** Folder name shown to the user: underscores become spaces. */
+    fun cleanShowName(folderName: String): String {
+        val cleaned = folderName.replace('_', ' ').replace(Regex("\\s+"), " ").trim()
+        return cleaned.ifEmpty { folderName }
+    }
+
     fun cleanTitle(fileName: String): String {
         val base = baseName(fileName)
         val cleaned = base.replace('_', ' ').replace('.', ' ').replace(Regex("\\s+"), " ").trim()
@@ -148,6 +154,6 @@ object LibraryBuilder {
         }
 
         if (episodes.isEmpty()) return null
-        return ScannedShow(dir.name, dir.name, poster?.let { source.uriOf(it.id) }, episodes)
+        return ScannedShow(dir.name, FileNaming.cleanShowName(dir.name), poster?.let { source.uriOf(it.id) }, episodes)
     }
 }
